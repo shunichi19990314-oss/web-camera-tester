@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Camera Tester — camera &amp; microphone test in your browser</title>
+<meta name="description" content="Test your webcam and microphone in the browser: real resolution, live FPS, mic level in dBFS, snapshot and JSON/CSV report. No install, no upload.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🎥 Web Camera Tester</h1>
+  <p>Test your webcam &amp; microphone right in the browser — real resolution, live FPS, mic level. Nothing is uploaded; everything runs locally.</p>
+</header>
+
+<main>
+  <section class="card controls">
+    <div class="row">
+      <label>Camera
+        <select id="camera-select"></select>
+      </label>
+      <label>Microphone
+        <select id="mic-select"></select>
+      </label>
+      <label>Requested resolution
+        <select id="resolution-select">
+          <option value="3840x2160">3840×2160 (4K UHD)</option>
+          <option value="1920x1080" selected>1920×1080 (Full HD)</option>
+          <option value="1280x720">1280×720 (HD)</option>
+          <option value="640x480">640×480 (SD)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="start-btn" class="primary">Start test</button>
+      <button id="stop-btn" disabled>Stop</button>
+      <button id="snapshot-btn" disabled>📸 Snapshot (PNG)</button>
+      <label class="check"><input type="checkbox" id="simulator-toggle"> Simulator (no camera needed)</label>
+    </div>
+    <p id="status" class="status">Ready.</p>
+  </section>
+
+  <section class="card">
+    <div class="preview-wrap">
+      <video id="preview" autoplay playsinline muted hidden></video>
+      <canvas id="sim-canvas" width="1280" height="720" hidden></canvas>
+      <p class="hint" id="preview-hint">Press “Start test” to see your camera here.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">Actual resolution</span><strong id="res-value">—</strong><span id="res-label" class="muted"></span></div>
+      <div class="stat"><span class="label">Frame rate</span><strong id="fps-value">—</strong><span class="muted">fps</span></div>
+      <div class="stat"><span class="label">Frame jitter</span><strong id="jitter-value">—</strong><span class="muted">std. dev. of frame intervals</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Microphone</h2>
+    <div class="meter"><div id="mic-level"></div></div>
+    <p><strong id="mic-db">— dBFS</strong> · <span id="mic-status">No signal</span></p>
+    <p class="muted">Speak normally: “Good” (−40 to −12 dBFS) means your mic level is fine for calls. “Clipping risk” means you are too loud or too close.</p>
+  </section>
+
+  <section class="card">
+    <h2>Test log <span class="muted">(<span id="log-count">0</span> entries)</span></h2>
+    <table>
+      <thead><tr><th>Time</th><th>Event</th><th>Detail</th></tr></thead>
+      <tbody id="log-body"></tbody>
+    </table>
+    <div class="row">
+      <button id="export-json-btn">Export report (JSON)</button>
+      <button id="export-csv-btn">Export log (CSV)</button>
+      <button id="clear-log-btn">Clear log</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Privacy</h2>
+    <p>Your camera and microphone streams never leave this page. No recording is sent anywhere; snapshots and reports are downloaded to your device only. Works best in Chrome / Edge / Firefox over <code>https://</code> or <code>localhost</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/shunichi19990314-oss/web-camera-tester">web-camera-tester</a> · MIT License</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
